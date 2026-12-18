@@ -437,15 +437,24 @@ return {
   },
   {
     "petertriho/nvim-scrollbar",
+    branch = "refactor/v2",
     event = "VeryLazy",
-    config = function()
-      require("scrollbar").setup({
-        handle = {
-          color = "#555555", -- Customize color
+    opts = {
+      exclude = {
+        filetypes = {
+          ["neo-tree"] = true,
+          ["neo-tree-popup"] = true,
+          NvimTree = true,
         },
-        excluded_filetypes = { "neo-tree", "neo-tree-popup", "NvimTree" },
-      })
-    end
+      },
+      scrollbar = {
+        thumb = {
+          highlight = {
+            bg = "#555555",
+          },
+        },
+      },
+    },
   },
   --[[
   {
